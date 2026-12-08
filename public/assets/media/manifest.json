@@ -1,0 +1,146 @@
+{
+  "top10-en": {
+    "w": 800,
+    "h": 848
+  },
+  "top10-it": {
+    "w": 800,
+    "h": 848
+  },
+  "chi-sono-en": {
+    "w": 800,
+    "h": 692
+  },
+  "chi-sono-it": {
+    "w": 800,
+    "h": 692
+  },
+  "most-likely-en": {
+    "w": 800,
+    "h": 692
+  },
+  "most-likely-it": {
+    "w": 800,
+    "h": 692
+  },
+  "dilemmi-en": {
+    "w": 800,
+    "h": 692
+  },
+  "dilemmi-it": {
+    "w": 800,
+    "h": 692
+  },
+  "coppie-en": {
+    "w": 800,
+    "h": 692
+  },
+  "coppie-it": {
+    "w": 800,
+    "h": 692
+  },
+  "fire-down-en": {
+    "w": 800,
+    "h": 692
+  },
+  "fire-down-it": {
+    "w": 800,
+    "h": 692
+  },
+  "nomi-cose-citta-en": {
+    "w": 800,
+    "h": 726
+  },
+  "nomi-cose-citta-it": {
+    "w": 800,
+    "h": 726
+  },
+  "ordina-en": {
+    "w": 800,
+    "h": 866
+  },
+  "ordina-it": {
+    "w": 800,
+    "h": 866
+  },
+  "thermostat-en": {
+    "w": 800,
+    "h": 728
+  },
+  "thermostat-it": {
+    "w": 800,
+    "h": 692
+  },
+  "il-picco-en": {
+    "w": 800,
+    "h": 706
+  },
+  "il-picco-it": {
+    "w": 800,
+    "h": 706
+  },
+  "skill-test-en": {
+    "w": 800,
+    "h": 796
+  },
+  "skill-test-it": {
+    "w": 800,
+    "h": 866
+  },
+  "battaglia-asta-en": {
+    "w": 800,
+    "h": 692
+  },
+  "battaglia-asta-it": {
+    "w": 800,
+    "h": 692
+  },
+  "canzoni-emoji-en": {
+    "w": 800,
+    "h": 740
+  },
+  "canzoni-emoji-it": {
+    "w": 800,
+    "h": 740
+  },
+  "parola-nascosta-en": {
+    "w": 800,
+    "h": 766
+  },
+  "parola-nascosta-it": {
+    "w": 800,
+    "h": 766
+  },
+  "duello-lampo-en": {
+    "w": 800,
+    "h": 782
+  },
+  "duello-lampo-it": {
+    "w": 800,
+    "h": 812
+  },
+  "la-stecca-en": {
+    "w": 800,
+    "h": 692
+  },
+  "la-stecca-it": {
+    "w": 800,
+    "h": 692
+  },
+  "intruso-en": {
+    "w": 800,
+    "h": 782
+  },
+  "intruso-it": {
+    "w": 800,
+    "h": 782
+  },
+  "domande-en": {
+    "w": 800,
+    "h": 692
+  },
+  "domande-it": {
+    "w": 800,
+    "h": 692
+  }
+}

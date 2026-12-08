@@ -90,7 +90,7 @@ export const GUIDES = [
     color: "#ff2d55",
     published: "2026-11-13",
     updated: "2026-11-13",
-    games: ["canzoni-emoji", "top10", "ordina", "parola-nascosta", "most-likely"],
+    games: ["canzoni-emoji", "top10", "ordina", "parola-nascosta", "most-likely", "chi-sono"],
     i18n: {
       en: {
         slug: "christmas-and-new-years-eve-family-games",
@@ -112,7 +112,7 @@ export const GUIDES = [
     color: "#ffb020",
     published: "2026-11-28",
     updated: "2026-11-28",
-    games: ["most-likely", "top10", "canzoni-emoji", "fire-down", "coppie"],
+    games: ["most-likely", "top10", "canzoni-emoji", "fire-down", "coppie", "chi-sono"],
     i18n: {
       en: {
         slug: "new-years-eve-party-games-at-home",
@@ -134,7 +134,7 @@ export const GUIDES = [
     color: "#ffd600",
     published: "2026-11-13",
     updated: "2026-11-13",
-    games: ["skill-test", "intruso", "fire-down", "canzoni-emoji"],
+    games: ["skill-test", "intruso", "fire-down", "canzoni-emoji", "chi-sono"],
     i18n: {
       en: {
         slug: "kids-birthday-party-games",
@@ -156,7 +156,7 @@ export const GUIDES = [
     color: "#2fe08a",
     published: "2026-11-13",
     updated: "2026-11-13",
-    games: ["duello-lampo", "la-stecca", "ordina", "parola-nascosta", "top10"],
+    games: ["duello-lampo", "la-stecca", "ordina", "parola-nascosta", "top10", "domande"],
     i18n: {
       en: {
         slug: "team-building-games-for-work",
@@ -178,7 +178,7 @@ export const GUIDES = [
     color: "#ff8a3d",
     published: "2026-11-13",
     updated: "2026-11-13",
-    games: ["most-likely", "dilemmi", "coppie", "fire-down", "intruso"],
+    games: ["domande", "most-likely", "dilemmi", "coppie", "fire-down", "intruso"],
     i18n: {
       en: {
         slug: "icebreaker-games-for-groups",

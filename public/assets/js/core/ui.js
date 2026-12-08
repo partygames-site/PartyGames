@@ -47,4 +47,43 @@
   };
 
   PG.ui = { t: t, toast: toast, storage: storage };
+
+  /* Clip dei giochi (video[data-lazy-video]): il file si scarica solo
+     quando il video si avvicina allo schermo, parte da solo mentre è
+     visibile e si ferma quando esce. Con "riduci movimento" attivo
+     resta lo screenshot (poster) e il video parte solo con un tocco. */
+  function initLazyVideos() {
+    var videos = document.querySelectorAll("video[data-lazy-video]");
+    if (!videos.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function load(v) {
+      if (!v.getAttribute("src")) { v.src = v.getAttribute("data-lazy-video"); v.preload = "auto"; }
+    }
+    function play(v) {
+      load(v);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay bloccato: resta il poster */ });
+    }
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      videos.forEach(function (v) {
+        v.controls = true;
+        v.addEventListener("play", function () { load(v); }, { once: true });
+        if (!reduce) play(v);
+      });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) play(e.target);
+        else if (!e.target.paused) e.target.pause();
+      });
+    }, { rootMargin: "200px 0px", threshold: 0.25 });
+    videos.forEach(function (v) { io.observe(v); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLazyVideos);
+  else initLazyVideos();
 })();

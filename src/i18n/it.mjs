@@ -52,6 +52,7 @@ export default {
     published: "Pubblicata il",
     updated: "Aggiornata il",
     gamesInGuide: "I giochi citati in questa guida",
+    previewCaption: "{title}: una partita in pochi secondi",
     moreGuides: "Altre guide",
     allGuides: "Tutte le guide"
   },
@@ -106,7 +107,7 @@ export default {
 
   home: {
     title: "Giochi di Gruppo e Party Game da Fare in Casa | PartyGames Club",
-    description: "16 party game gratis per feste e serate tra amici: quiz, sfide a squadre, giochi di parole e di coppia. Si gioca da smartphone, PC o TV, senza app e senza registrazione.",
+    description: "18 party game gratis per feste e serate tra amici: quiz, sfide a squadre, giochi di parole e di coppia. Si gioca da smartphone, PC o TV, senza app e senza registrazione.",
     keywords: "giochi di gruppo, party game, giochi da fare in casa, giochi per feste, giochi per serate tra amici, giochi a squadre, quiz per amici, giochi di società online, giochi da tavolo online gratis, passatempi di gruppo, giochi per adulti e ragazzi, giochi per la famiglia",
     ogTitle: "PartyGames Club — Giochi di gruppo da fare in casa",
     eyebrow: "Gratis · Senza app · Senza registrazione",
@@ -115,7 +116,7 @@ export default {
     ctaPrimary: "Scegli un gioco",
     ctaRandom: "Scegli a caso",
     stats: [
-      { value: "16", label: "giochi" },
+      { value: "18", label: "giochi" },
       { value: "2–12+", label: "giocatori" },
       { value: "0 €", label: "per sempre" }
     ],

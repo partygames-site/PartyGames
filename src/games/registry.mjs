@@ -433,6 +433,57 @@ export const GAMES = [
         keywords: "odd one out game, find the odd one out, team quiz, logic quiz, party quiz game"
       }
     }
+  },
+  {
+    id: "chi-sono",
+    status: "live",
+    teams: true,
+    icon: "🤔",
+    color: "#7c6cff",
+    categories: ["party", "teams", "words"],
+    players: "4+",
+    minutes: 20,
+    i18n: {
+      it: {
+        slug: "chi-sono",
+        title: "Chi Sono?",
+        tagline: "Indovina la parola con il telefono in fronte",
+        desc: "Un giocatore non vede la parola, la sua squadra gliela fa indovinare con gli indizi. Hai 60 secondi: ogni parola indovinata vale un punto.",
+        keywords: "gioco chi sono, indovina chi sono, gioco del telefono in fronte, indovina la parola, giochi di gruppo con il telefono, gioco degli indizi"
+      },
+      en: {
+        slug: "who-am-i",
+        title: "Who Am I?",
+        tagline: "Guess the word on your forehead",
+        desc: "One player can't see the word and their team gives clues until they guess it. You have 60 seconds: every word guessed is a point.",
+        keywords: "who am i game, phone on forehead game, guess the word game, charades game online, forehead guessing game, party games on phone"
+      }
+    }
+  },
+  {
+    id: "domande",
+    status: "live",
+    icon: "💬",
+    color: "#2fe08a",
+    categories: ["party", "couples"],
+    players: "2+",
+    minutes: 20,
+    i18n: {
+      it: {
+        slug: "domande-per-conoscersi",
+        title: "Domande per Conoscersi",
+        tagline: "Il rompighiaccio perfetto",
+        desc: "150 domande per conoscersi meglio tra amici, colleghi, in coppia o con chi hai appena incontrato. Scegli l'occasione e rispondete a turno.",
+        keywords: "domande per conoscersi, domande per conoscere una persona, domande rompighiaccio, domande da fare a un ragazzo, domande da fare a una ragazza, domande per coppie, domande per colleghi"
+      },
+      en: {
+        slug: "get-to-know-you-questions",
+        title: "Get to Know You Questions",
+        tagline: "The perfect icebreaker",
+        desc: "150 questions to get to know each other better with friends, colleagues, couples or people you've just met. Pick the occasion and take turns answering.",
+        keywords: "get to know you questions, icebreaker questions, questions to ask friends, questions for couples, getting to know you game, team icebreaker questions"
+      }
+    }
   }
 ];
 

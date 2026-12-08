@@ -1,0 +1,30 @@
+<div class="gk-view" data-view="play">
+  <div class="gk-topbar">
+    <div class="gk-segment" role="group" aria-label="{{ui.packLabel}}" data-packs></div>
+    <span class="gk-pill" data-counter></span>
+  </div>
+
+  <div class="gk-card dq-card" data-card>
+    <p class="gk-eyebrow" data-eyebrow>{{ui.eyebrow}}</p>
+    <p class="gk-question" data-question aria-live="polite"></p>
+  </div>
+
+  <div class="gk-actions">
+    <button type="button" class="btn btn--ghost btn--lg" data-skip>⏭ {{ui.skip}}</button>
+    <button type="button" class="btn btn--accent btn--lg" data-next>{{ui.next}} ▶</button>
+  </div>
+
+  <p class="gk-info">{{ui.info}}</p>
+  <button type="button" class="link-button" data-end>{{ui.end}}</button>
+</div>
+
+<div class="gk-view" data-view="result" hidden>
+  <div class="gk-result">
+    <span class="gk-result__trophy" aria-hidden="true">💬</span>
+    <h2 class="gk-result__title">{{ui.resultTitle}}</h2>
+    <p class="gk-result__line" data-result-line></p>
+  </div>
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-restart>{{ui.restart}} ▶</button>
+  </div>
+</div>

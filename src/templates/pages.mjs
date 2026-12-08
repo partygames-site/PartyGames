@@ -8,7 +8,56 @@ import { SITE } from "../config.mjs";
 import { GAMES, gamePath } from "../games/registry.mjs";
 import { GUIDES, guidePath } from "../guides/registry.mjs";
 import { renderPage } from "./layout.mjs";
+import { readFileSync } from "node:fs";
+
 import { esc, href, absUrl, adSlot, icon } from "./util.mjs";
+
+/* Clip e screenshot dei giochi (generati da tools/render-media.mjs).
+   Il manifest contiene le dimensioni, per riservare lo spazio (niente CLS). */
+const MEDIA_MANIFEST = (() => {
+  try { return JSON.parse(readFileSync(new URL("../../public/assets/media/manifest.json", import.meta.url), "utf8")); }
+  catch { return {}; }
+})();
+const MEDIA_DATE = "2026-12-08";
+
+function gameMedia(game, t) {
+  const size = MEDIA_MANIFEST[`${game.id}-${t.code}`];
+  if (!size) return null;
+  const base = `/assets/media/${game.id}-${t.code}`;
+  return { ...size, video: `${base}.mp4`, poster: `${base}.webp` };
+}
+
+/** Video in loop, muto, caricato solo quando entra nello schermo (core/ui.js) */
+function gamePreview(game, t, { linked = false } = {}) {
+  const media = gameMedia(game, t);
+  if (!media) return "";
+  const m = game.i18n[t.code];
+  const caption = t.ui.previewCaption.replace("{title}", m.title);
+  const captionHtml = linked
+    ? esc(caption).replace(esc(m.title), `<a href="${href(gamePath(game, t))}">${esc(m.title)}</a>`)
+    : esc(caption);
+  return `<figure class="game-preview" style="--card:${game.color}">
+  <video class="game-preview__video" muted loop playsinline preload="none" width="${media.w}" height="${media.h}"
+    poster="${href(media.poster)}" data-lazy-video="${href(media.video)}" aria-label="${esc(caption)}"></video>
+  <figcaption>${captionHtml}</figcaption>
+</figure>`;
+}
+
+function videoLd(game, t) {
+  const media = gameMedia(game, t);
+  if (!media) return null;
+  const m = game.i18n[t.code];
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: t.ui.previewCaption.replace("{title}", m.title),
+    description: m.desc,
+    thumbnailUrl: absUrl(media.poster),
+    contentUrl: absUrl(media.video),
+    uploadDate: MEDIA_DATE,
+    inLanguage: t.code
+  };
+}
 
 /** Percorsi di una pagina "di route" in tutte le lingue */
 function routePaths(dicts, routeKey) {
@@ -140,14 +189,19 @@ ${GUIDES.length ? `<section class="section" id="guides" aria-labelledby="guides-
   });
 }
 
-function gameCard(g, t) {
+function gameCard(g, t, { thumb = false } = {}) {
   const m = g.i18n[t.code];
   const live = g.status === "live";
+  const media = thumb && live ? gameMedia(g, t) : null;
+  const thumbHtml = media
+    ? `
+      <img class="game-card__thumb" src="${href(media.poster)}" width="${media.w}" height="${media.h}" loading="lazy" decoding="async" alt="">`
+    : "";
   const titleHtml = live
     ? `<a class="game-card__link" href="${href(gamePath(g, t))}">${esc(m.title)}</a>`
     : esc(m.title);
   const badges = g.categories.map((c) => `<span class="badge">${esc(t.categories[c])}</span>`).join("");
-  return `    <article class="game-card${live ? "" : " is-soon"}" data-categories="${g.categories.join(" ")}" data-live="${live}" data-title="${esc(m.title)}" style="--card:${g.color}">
+  return `    <article class="game-card${live ? "" : " is-soon"}" data-categories="${g.categories.join(" ")}" data-live="${live}" data-title="${esc(m.title)}" style="--card:${g.color}">${thumbHtml}
       <div class="game-card__top"><span class="game-card__icon" aria-hidden="true">${g.icon}</span><div class="game-card__badges">${badges}</div></div>
       <h3 class="game-card__title">${titleHtml}</h3>
       <p class="game-card__tagline">${esc(m.tagline)}</p>
@@ -248,6 +302,13 @@ export function guidePage(t, dicts, guide, { html, faq, readMinutes }) {
   const paths = Object.fromEntries(SITE.languages.map((code) => [code, guidePath(guide, dicts[code])]));
   const games = guide.games.map((id) => GAMES.find((g) => g.id === id)).filter((g) => g && g.status === "live");
   const others = GUIDES.filter((g) => g.id !== guide.id).slice(0, 3);
+  // Video del primo gioco citato, subito dopo il paragrafo introduttivo
+  const featured = games.find((g) => gameMedia(g, t));
+  const leadEnd = html.indexOf("</p>");
+  const body = featured && leadEnd !== -1
+    ? `${html.slice(0, leadEnd + 4)}
+${gamePreview(featured, t, { linked: true })}${html.slice(leadEnd + 4)}`
+    : html;
   const dates = `<time datetime="${guide.published}">${formatDate(guide.published, t.code)}</time>`;
   const updated = guide.updated !== guide.published
     ? ` · ${esc(t.ui.updated)} <time datetime="${guide.updated}">${formatDate(guide.updated, t.code)}</time>`
@@ -260,11 +321,11 @@ export function guidePage(t, dicts, guide, { html, faq, readMinutes }) {
     <h1>${esc(m.title)}</h1>
     <p class="prose__updated">${esc(t.ui.by)} <a href="${href(t.routes.about)}">${esc(SITE.author)}</a> · ${esc(t.ui.published)} ${dates}${updated} · ${readMinutes} ${esc(t.ui.minRead)}</p>
   </header>
-${html}
+${body}
 </article>
 ${games.length ? `<section class="section" aria-labelledby="guide-games-title">
   <div class="section__head"><h2 id="guide-games-title">${esc(t.ui.gamesInGuide)}</h2></div>
-  <div class="game-grid">${games.map((g) => gameCard(g, t)).join("\n")}</div>
+  <div class="game-grid">${games.map((g) => gameCard(g, t, { thumb: true })).join("\n")}</div>
 </section>` : ""}
 ${others.length ? `<section class="section" aria-labelledby="more-guides-title">
   <div class="section__head"><h2 id="more-guides-title">${esc(t.ui.moreGuides)}</h2></div>
@@ -284,6 +345,7 @@ ${others.length ? `<section class="section" aria-labelledby="more-guides-title">
     author: { "@type": "Person", name: SITE.author, url: absUrl(t.routes.about) },
     publisher: { "@type": "Organization", name: SITE.name, url: absUrl(t.routes.home) }
   }];
+  if (featured) jsonLd.push(videoLd(featured, t));
   if (faq.length) {
     jsonLd.push({
       "@context": "https://schema.org",
@@ -437,12 +499,13 @@ ${stageHtml}
   ${adSlot("results", t, { hidden: true })}
 
   <div class="prose game-page__article" id="rules">
+${gamePreview(game, t)}
 ${articleHtml}
   </div>
 </article>
 ${related.length ? `<section class="section" aria-labelledby="related-title">
   <div class="section__head"><h2 id="related-title">${esc(t.ui.relatedGames)}</h2></div>
-  <div class="game-grid">${related.map((g) => gameCard(g, t)).join("\n")}</div>
+  <div class="game-grid">${related.map((g) => gameCard(g, t, { thumb: true })).join("\n")}</div>
 </section>` : ""}`;
 
   const jsonLd = [{
@@ -456,6 +519,8 @@ ${related.length ? `<section class="section" aria-labelledby="related-title">
     numberOfPlayers: playersValue(game.players),
     isAccessibleForFree: true
   }];
+  const video = videoLd(game, t);
+  if (video) jsonLd.push(video);
   if (faq.length) {
     jsonLd.push({
       "@context": "https://schema.org",

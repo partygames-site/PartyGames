@@ -1,0 +1,68 @@
+<div class="gk-view" data-view="setup">
+  <div class="gk-segment" role="group" aria-label="{{ui.packLabel}}" data-packs></div>
+
+  <div class="cs-duration">
+    <span class="gk-hint">{{ui.durationLabel}}</span>
+    <div class="gk-segment" role="group" aria-label="{{ui.durationLabel}}" data-durations></div>
+  </div>
+
+  <div class="gk-card cs-turn" data-turn-card>
+    <p class="gk-eyebrow">{{ui.turnOf}}</p>
+    <p class="gk-question" data-turn-name></p>
+  </div>
+  <p class="gk-info">{{ui.setupHint}}</p>
+
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-start>▶ {{ui.start}}</button>
+  </div>
+
+  <div class="gk-scoreboard" data-scoreboard></div>
+  <button type="button" class="link-button" data-end>{{ui.end}}</button>
+</div>
+
+<div class="gk-view" data-view="play" hidden>
+  <div class="gk-topbar">
+    <span class="gk-pill" data-team-pill></span>
+    <span class="gk-pill" data-score-pill aria-live="polite"></span>
+  </div>
+
+  <div class="gk-ring" data-ring role="timer" aria-live="off"><span data-ring-value></span></div>
+
+  <div class="gk-card cs-card" data-word-card>
+    <p class="gk-eyebrow">{{ui.eyebrow}}</p>
+    <p class="cs-word" data-word aria-live="polite"></p>
+  </div>
+
+  <div class="cs-buttons">
+    <button type="button" class="cs-btn cs-btn--pass" data-pass>{{ui.pass}}</button>
+    <button type="button" class="cs-btn cs-btn--ok" data-correct>{{ui.correct}}</button>
+  </div>
+  <p class="gk-hint cs-keys">{{ui.keysHint}}</p>
+  <button type="button" class="btn btn--ghost btn--sm" data-fullscreen hidden>{{ui.fullscreen}}</button>
+</div>
+
+<div class="gk-view" data-view="summary" hidden>
+  <div class="gk-result">
+    <span class="gk-result__trophy" aria-hidden="true">⏰</span>
+    <h2 class="gk-result__title" data-summary-title></h2>
+  </div>
+  <div class="cs-lists">
+    <div class="cs-list cs-list--ok"><h3>{{ui.guessed}}</h3><ul data-list-ok></ul></div>
+    <div class="cs-list cs-list--pass"><h3>{{ui.passed}}</h3><ul data-list-pass></ul></div>
+  </div>
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-next-team>{{ui.nextTeam}} ▶</button>
+  </div>
+</div>
+
+<div class="gk-view" data-view="result" hidden>
+  <div class="gk-result">
+    <span class="gk-result__trophy" aria-hidden="true">🏆</span>
+    <h2 class="gk-result__title">{{ui.resultTitle}}</h2>
+    <p class="gk-result__line" data-result-line></p>
+  </div>
+  <div class="gk-scoreboard" data-scoreboard-final></div>
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-restart>{{ui.restart}} ▶</button>
+  </div>
+</div>

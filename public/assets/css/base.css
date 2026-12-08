@@ -334,6 +334,23 @@ ul[class], ol[class] { list-style: none; }
 .game-card.is-soon .game-card__cta { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-strong); }
 .game-card.is-soon:hover { transform: translateY(-3px); }
 .game-card.is-filtered { display: none; }
+/* Miniatura (screenshot del gioco) nelle schede di guide e giochi correlati */
+.game-card__thumb {
+  display: block; width: calc(100% + 2 * var(--space-5)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top;
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Clip in loop del gioco (pagina di gioco e guide) */
+.game-preview { --card: var(--cyan); margin: 0 0 var(--space-6); }
+.game-preview__video {
+  display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: #0d0f1c;
+  border: 1px solid color-mix(in srgb, var(--card) 45%, transparent);
+  box-shadow: 0 18px 48px -18px color-mix(in srgb, var(--card) 55%, transparent);
+}
+.game-preview figcaption { margin-top: var(--space-2); text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
+.prose .game-preview { margin: var(--space-6) 0; }
+.prose > .game-preview:first-child { margin-top: 0; }
 
 /* Guide: schede (home, elenco, fondo guida) e articolo */
 .guide-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

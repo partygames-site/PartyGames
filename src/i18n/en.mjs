@@ -50,6 +50,7 @@ export default {
     published: "Published",
     updated: "Updated",
     gamesInGuide: "Games mentioned in this guide",
+    previewCaption: "{title}: a round of the game in a few seconds",
     moreGuides: "More guides",
     allGuides: "All guides"
   },
@@ -103,7 +104,7 @@ export default {
 
   home: {
     title: "Party Games & Group Games to Play at Home | PartyGames Club",
-    description: "16 free party games for game night: quizzes, team challenges, word games and games for couples. Play on your phone, computer or TV, with no app and no sign-up.",
+    description: "18 free party games for game night: quizzes, team challenges, word games and games for couples. Play on your phone, computer or TV, with no app and no sign-up.",
     keywords: "party games, group games, games to play at home, game night games, team games, quiz games for friends, free online party games, house party games, family game night, party games for adults, icebreaker games, fun group activities",
     ogTitle: "PartyGames Club — Group games to play at home",
     eyebrow: "Free · No app · No sign-up",
@@ -112,7 +113,7 @@ export default {
     ctaPrimary: "Pick a game",
     ctaRandom: "Surprise me",
     stats: [
-      { value: "16", label: "games" },
+      { value: "18", label: "games" },
       { value: "2–12+", label: "players" },
       { value: "$0", label: "forever" }
     ],

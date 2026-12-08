@@ -36,12 +36,13 @@ const ALLOWED_HOSTS = [
   "www.youronlinechoices.eu", "www.garanteprivacy.it",
   "support.google.com", "support.mozilla.org", "support.apple.com", "support.microsoft.com",
   "github.com", "scripts.sil.org", // licenze OFL dei font
-  "localhost", // server di sviluppo
+  "localhost", "127.0.0.1", // server di sviluppo e debug di Chrome
   new URL(SITE.url).hostname // dominio del sito (SITE_URL in fase di deploy)
 ];
-// 3. Unici file multimediali ammessi (generati da tools/render-images.mjs)
+// 3. Unici file multimediali ammessi (generati da tools/render-images.mjs
+//    e, per le clip dei giochi, da tools/render-media.mjs)
 const MEDIA_RE = /\.(png|jpe?g|gif|webp|avif|mp3|wav|ogg|m4a|mp4|webm)$/i;
-const MEDIA_OK = /assets[\\/]img[\\/](icons|og)[\\/][\w.-]+\.png$/;
+const MEDIA_OK = /assets[\\/](img[\\/](icons|og)[\\/][\w.-]+\.png|media[\\/][a-z0-9-]+-[a-z]{2}\.(mp4|webp))$/;
 
 const problems = [];
 
