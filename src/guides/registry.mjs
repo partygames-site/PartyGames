@@ -193,6 +193,72 @@ export const GUIDES = [
         keywords: "giochi rompighiaccio, giochi per conoscersi, giochi per gruppi di sconosciuti, attività rompighiaccio"
       }
     }
+  },
+  {
+    id: "would-you-rather",
+    icon: "⚖️",
+    color: "#b06aff",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    games: ["dilemmi", "most-likely", "domande", "coppie"],
+    i18n: {
+      en: {
+        slug: "would-you-rather-questions",
+        title: "81 Would You Rather Questions: Funny, Deep and Impossible Choices",
+        desc: "The full list of would you rather questions and moral dilemmas from our free party game, from light choices to 'for a million…' challenges. Read them aloud or play them on a TV with a vote and a timer.",
+        keywords: "would you rather questions, would you rather, would you rather for adults, moral dilemma questions, would you rather party game"
+      },
+      it: {
+        slug: "domande-preferiresti",
+        title: "81 domande \"preferiresti\": dilemmi e scelte impossibili da fare in gruppo",
+        desc: "L'elenco completo delle domande \"preferiresti\" e dei dilemmi morali del nostro gioco gratuito, dalle scelte leggere ai \"per 1 milione…\". Da leggere ad alta voce o da giocare in TV con voto e timer.",
+        keywords: "domande preferiresti, preferiresti, domande preferiresti divertenti, dilemmi morali domande, gioco preferiresti"
+      }
+    }
+  },
+  {
+    id: "most-likely-questions",
+    icon: "👉",
+    color: "#ff2d55",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    games: ["most-likely", "dilemmi", "coppie", "domande"],
+    i18n: {
+      en: {
+        slug: "most-likely-to-questions",
+        title: "104 Most Likely To Questions for Friends, Family and Coworkers",
+        desc: "The full list of 'who is most likely to' questions from our free party game, split into friends, family and coworkers. Read them aloud or play on a TV with a countdown and forfeits.",
+        keywords: "most likely to questions, who is most likely to, most likely to questions for friends, most likely to game, most likely to questions for family"
+      },
+      it: {
+        slug: "domande-chi-e-piu-probabile",
+        title: "104 domande \"chi è più probabile che\" per amici, famiglia e colleghi",
+        desc: "L'elenco completo delle domande \"chi è più probabile che…\" del nostro gioco gratuito, divise per amici, famiglia e colleghi. Da leggere ad alta voce o da giocare in TV con conto alla rovescia e penitenze.",
+        keywords: "chi è più probabile che, domande chi è più probabile, gioco chi è più probabile, domande per amici, il più probabile domande"
+      }
+    }
+  },
+  {
+    id: "get-to-know-questions",
+    icon: "💬",
+    color: "#2fe08a",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    games: ["domande", "coppie", "dilemmi", "most-likely"],
+    i18n: {
+      en: {
+        slug: "get-to-know-you-questions-list",
+        title: "150 Get to Know You Questions: Icebreakers, Friends, Couples, Work",
+        desc: "The full list of 150 get to know you questions, split into icebreakers, friends, coworkers, couples and deep questions. Read them from the page or draw them one at a time in our free game.",
+        keywords: "get to know you questions, questions to get to know someone, icebreaker questions, questions for couples, deep questions to ask"
+      },
+      it: {
+        slug: "elenco-domande-per-conoscersi",
+        title: "150 domande per conoscersi: rompighiaccio, amici, coppia e colleghi",
+        desc: "L'elenco completo di 150 domande per conoscersi, divise in rompighiaccio, amici, colleghi, coppia e domande profonde. Da leggere dalla pagina o da estrarre una alla volta nel nostro gioco gratuito.",
+        keywords: "domande per conoscersi, domande per conoscere una persona, domande rompighiaccio, domande di coppia, domande profonde"
+      }
+    }
   }
 ];
 

@@ -13,7 +13,7 @@ import { SITE } from "../src/config.mjs";
 import { GAMES, gamePath } from "../src/games/registry.mjs";
 import { GUIDES, guidePath } from "../src/guides/registry.mjs";
 import { homePage, contentPage, notFoundPage, gamePage, guidesIndexPage, guidePage } from "../src/templates/pages.mjs";
-import { fill, href, absUrl } from "../src/templates/util.mjs";
+import { fill, href, absUrl, esc } from "../src/templates/util.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
@@ -53,8 +53,9 @@ async function main() {
     }
 
     if (GUIDES.length) await writePage(t.routes.guides, guidesIndexPage(t, dicts));
+    const lists = await questionLists(code);
     for (const guide of GUIDES) {
-      await writePage(guidePath(guide, t), guidePage(t, dicts, guide, await loadGuide(guide, code, t)));
+      await writePage(guidePath(guide, t), guidePage(t, dicts, guide, await loadGuide(guide, code, t, lists)));
     }
   }
 
@@ -143,12 +144,43 @@ function validateGuides() {
   if (errors.length) throw new Error(`Registro guide non valido:\n  - ${errors.join("\n  - ")}`);
 }
 
-async function loadGuide(guide, code, t) {
+async function loadGuide(guide, code, t, lists) {
   const file = path.join(SRC, "guides", guide.id, `${code}.html`);
   if (!existsSync(file)) throw new Error(`Guida "${guide.id}": manca ${path.relative(ROOT, file)}`);
-  const html = fill(stripComments(await fs.readFile(file, "utf8")), templateVars(t));
+  const html = fill(stripComments(await fs.readFile(file, "utf8")), { ...templateVars(t), list: lists });
   const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
   return { html, faq: extractFaq(html), readMinutes: Math.max(1, Math.round(words / 220)) };
+}
+
+/* ELENCHI DI DOMANDE per le guide-elenco: generati dai dati dei giochi,
+   così pagina e gioco restano sempre uguali. Nelle guide si scrivono
+   {{list.dilemmi}}, {{list.most_likely}}, {{list.domande}} e, per il
+   totale, {{list.count.dilemmi}} ecc. */
+const LISTS = {
+  dilemmi: { items: (p) => p.items.map((i) => i.q), unit: { it: "dilemmi", en: "dilemmas" } },
+  most_likely: { file: "most-likely", items: (p) => p.questions, unit: { it: "domande", en: "questions" } },
+  domande: { items: (p) => p.items, unit: { it: "domande", en: "questions" } }
+};
+
+async function questionLists(code) {
+  const out = { count: {} };
+  for (const [key, cfg] of Object.entries(LISTS)) {
+    const dataPath = path.join(PUBLIC, "assets", "data", `${cfg.file || key}.${code}.mjs`);
+    const { packs } = (await import(pathToFileURL(dataPath).href)).default;
+    const anchor = (p) => `${key.replace(/_/g, "-")}-${p.id}`;
+    const nav = `<nav class="qlist-nav" aria-label="${code === "it" ? "Categorie" : "Categories"}">${packs.map((p) =>
+      `<a href="#${anchor(p)}"><span aria-hidden="true">${p.icon}</span> ${esc(p.label)}</a>`).join("")}</nav>`;
+    const sections = packs.map((p) => {
+      const items = cfg.items(p);
+      return `<h2 id="${anchor(p)}"><span aria-hidden="true">${p.icon}</span> ${esc(p.label)}: ${items.length} ${cfg.unit[code]}</h2>
+<ol class="qlist">
+${items.map((q) => `  <li>${esc(q)}</li>`).join("\n")}
+</ol>`;
+    });
+    out[key] = `${nav}\n${sections.join("\n")}`;
+    out.count[key] = String(packs.reduce((n, p) => n + cfg.items(p).length, 0));
+  }
+  return out;
 }
 
 function stripComments(html) {
