@@ -37,6 +37,7 @@ const ALLOWED_HOSTS = [
   "support.google.com", "support.mozilla.org", "support.apple.com", "support.microsoft.com",
   "github.com", "scripts.sil.org", // licenze OFL dei font
   "localhost", "127.0.0.1", // server di sviluppo e debug di Chrome
+  "wa.me", // link "Manda su WhatsApp"
   new URL(SITE.url).hostname // dominio del sito (SITE_URL in fase di deploy)
 ];
 // 3. Unici file multimediali ammessi (generati da tools/render-images.mjs

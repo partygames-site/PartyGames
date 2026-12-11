@@ -51,6 +51,12 @@ export default {
     updated: "Updated",
     gamesInGuide: "Games mentioned in this guide",
     previewCaption: "{title}: a round of the game in a few seconds",
+    shareTitle: "Having fun? Send it to your group",
+    shareText: "Fancy a game of {title}? 🎲 It's free, on your phone or TV, no app needed:",
+    shareWhatsapp: "💬 Send on WhatsApp",
+    shareOther: "Share",
+    shareCopy: "🔗 Copy link",
+    shareCopied: "✅ Link copied",
     moreGuides: "More guides",
     allGuides: "All guides"
   },

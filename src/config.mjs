@@ -31,7 +31,7 @@ export const SITE = {
   themeColor: "#0a0e1a",
 
   // Data dell'ultimo aggiornamento dei documenti legali (YYYY-MM-DD)
-  legalUpdated: "2026-10-31",
+  legalUpdated: "2026-12-11",
 
   // Codice di verifica del dominio su Pinterest (meta p:domain_verify), "" per disattivarlo
   pinterestVerify: "d5905903a31838b8faf405c15c8b3872",

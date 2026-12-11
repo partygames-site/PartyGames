@@ -53,6 +53,12 @@ export default {
     updated: "Aggiornata il",
     gamesInGuide: "I giochi citati in questa guida",
     previewCaption: "{title}: una partita in pochi secondi",
+    shareTitle: "Ti piace? Mandalo al tuo gruppo",
+    shareText: "Giochiamo a {title}? 🎲 È gratis, su telefono o TV, senza app:",
+    shareWhatsapp: "💬 Manda su WhatsApp",
+    shareOther: "Condividi",
+    shareCopy: "🔗 Copia link",
+    shareCopied: "✅ Link copiato",
     moreGuides: "Altre guide",
     allGuides: "Tutte le guide"
   },

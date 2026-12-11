@@ -587,3 +587,12 @@ select.gk-input { appearance: auto; }
 .dq-card { width: 100%; max-width: 860px; min-height: 220px; display: flex; flex-direction: column; justify-content: center; }
 .dq-card.is-enter { animation: gk-enter .4s var(--ease); }
 .dq-card .gk-question { font-size: clamp(1.5rem, 1rem + 2.6vw, 2.8rem); }
+
+/* ---------------- Condivisione ---------------- */
+.share { margin: var(--space-5) 0; text-align: center; }
+.share__title { font-weight: 600; color: var(--text-muted); margin-bottom: var(--space-3); }
+.share__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.share__wa { background: #25d366; color: #04210f; text-decoration: none; }
+.gk-view .share { margin: var(--space-6) 0 0; }
+/* a fine partita l'invito è già nella schermata dei risultati */
+.game-stage:has(> :is([data-view="result"], [data-view="win"], [data-view="final"]):not([hidden])) + .share { display: none; }

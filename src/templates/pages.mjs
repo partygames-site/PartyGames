@@ -59,6 +59,21 @@ function videoLd(game, t) {
   };
 }
 
+/** Invito a condividere il gioco (core/share.js lo ripete a fine partita) */
+function shareBox(game, t) {
+  const m = game.i18n[t.code];
+  const url = (medium) => `${absUrl(gamePath(game, t))}?utm_source=share&utm_medium=${medium}`;
+  const text = t.ui.shareText.replace("{title}", m.title);
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${text} ${url("whatsapp")}`)}`;
+  return `<div class="share" data-share data-text="${esc(text)}" data-url="${esc(url("link"))}">
+    <p class="share__title">${esc(t.ui.shareTitle)}</p>
+    <div class="share__actions">
+      <a class="btn btn--sm share__wa" data-share-wa href="${esc(wa)}" target="_blank" rel="noopener nofollow">${esc(t.ui.shareWhatsapp)}</a>
+      <button type="button" class="btn btn--ghost btn--sm" data-share-native data-copy="${esc(t.ui.shareCopy)}" data-copied="${esc(t.ui.shareCopied)}" hidden>${esc(t.ui.shareOther)}</button>
+    </div>
+  </div>`;
+}
+
 /** Percorsi di una pagina "di route" in tutte le lingue */
 function routePaths(dicts, routeKey) {
   return Object.fromEntries(SITE.languages.map((code) => [code, dicts[code].routes[routeKey]]));
@@ -495,6 +510,8 @@ export function gamePage(t, dicts, game, { stageHtml, articleHtml, dataSrc, faq,
 ${stageHtml}
   </section>
 
+  ${shareBox(game, t)}
+
   <!-- Slot risultati: nascosto durante la partita, mostrato da PG.ads.reveal("results") -->
   ${adSlot("results", t, { hidden: true })}
 
@@ -549,6 +566,7 @@ ${related.length ? `<section class="section" aria-labelledby="related-title">
     preload: [`/assets/js/games/${game.id}.js`, "/assets/js/core/game-kit.mjs", `/assets/data/${game.id}.${t.code}.mjs`],
     scripts: [
       ...(usesTeams ? ["/assets/js/core/teams.js"] : []),
+      "/assets/js/core/share.js",
       { src: `/assets/js/games/${game.id}.js`, module: true }
     ]
   });

@@ -6,9 +6,15 @@
 (function () {
   "use strict";
 
-  var PG = window.PG || {};
+  var PG = (window.PG = window.PG || {});
   var gaId = PG.analytics && PG.analytics.gaId;
   var loaded = false;
+  var allowed = false;
+
+  /* Evento statistico: inviato solo se il consenso è attivo in questo momento */
+  PG.track = function (name, params) {
+    if (allowed && loaded) window.gtag("event", name, params || {});
+  };
 
   if (!gaId || !/^G-[A-Z0-9]+$/.test(gaId)) return;
 
@@ -24,6 +30,7 @@
   }
 
   PG.consent.onChange(function (state) {
-    if (state.analytics) load();
+    allowed = !!state.analytics;
+    if (allowed) load();
   });
 })();
