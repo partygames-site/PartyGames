@@ -89,7 +89,7 @@ export const GUIDES = [
     icon: "🎄",
     color: "#ff2d55",
     published: "2026-11-13",
-    updated: "2026-11-13",
+    updated: "2026-12-29",
     games: ["canzoni-emoji", "top10", "ordina", "parola-nascosta", "most-likely", "chi-sono"],
     i18n: {
       en: {
@@ -111,7 +111,7 @@ export const GUIDES = [
     icon: "🎆",
     color: "#ffb020",
     published: "2026-11-28",
-    updated: "2026-11-28",
+    updated: "2026-12-29",
     games: ["most-likely", "top10", "canzoni-emoji", "fire-down", "coppie", "chi-sono"],
     i18n: {
       en: {

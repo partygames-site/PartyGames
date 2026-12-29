@@ -50,7 +50,7 @@ const SCRIPTS = {
   "duello-lampo": { rec: [["wait", 900], ["click", "[data-timer]", 2200], ["click", "[data-reveal]", 2400]] },
   "la-stecca": { pre: [["nth", ".st-cat", 0, 900]], rec: [["wait", 2200], ["click", "[data-reveal]", 2800]] },
   "intruso": { rec: [["wait", 1100], ["nth", ".in-flip", 0, 1200], ["nth", ".in-flip", 3, 1200], ["nth", ".in-flip", 6, 1500]] },
-  "domande": { rec: [["wait", 2200], ["click", "[data-next]", 2200], ["click", "[data-next]", 1800]] },
+  "domande": { poster: 0.35, rec: [["wait", 2200], ["click", "[data-next]", 2200], ["click", "[data-next]", 1800]] },
   "chi-sono": { pre: [["click", "[data-start]", 4600]], rec: [["wait", 900], ["click", "[data-correct]", 1200], ["click", "[data-correct]", 1000],
     ["click", "[data-pass]", 1000], ["click", "[data-correct]", 1300]] }
 };
