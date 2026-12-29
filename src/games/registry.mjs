@@ -484,6 +484,32 @@ export const GAMES = [
         keywords: "get to know you questions, icebreaker questions, questions to ask friends, questions for couples, getting to know you game, team icebreaker questions"
       }
     }
+  },
+  {
+    id: "quiz",
+    status: "live",
+    teams: true,
+    icon: "🧠",
+    color: "#7c5cff",
+    categories: ["quiz", "teams"],
+    players: "2+",
+    minutes: 20,
+    i18n: {
+      it: {
+        slug: "quiz-cultura-generale",
+        title: "Quiz di Cultura Generale",
+        tagline: "860 domande, 10 categorie",
+        desc: "Quiz a squadre con 860 domande a risposta multipla su geografia, storia, scienze, cinema, musica, sport, cibo, animali e Italia. Timer, curiosità e punteggio.",
+        keywords: "quiz di cultura generale, domande di cultura generale, quiz a squadre, quiz con risposte, trivia online, quiz per feste, domande quiz"
+      },
+      en: {
+        slug: "general-knowledge-quiz",
+        title: "General Knowledge Quiz",
+        tagline: "Multiple choice, 9 categories",
+        desc: "A team trivia quiz with multiple-choice questions on geography, history, science, film, music, sport, food and animals. Timer, fun facts and scoring.",
+        keywords: "general knowledge quiz, trivia questions, quiz night questions, team quiz game, multiple choice quiz, family quiz, trivia game online"
+      }
+    }
   }
 ];
 

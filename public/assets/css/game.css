@@ -596,3 +596,29 @@ select.gk-input { appearance: auto; }
 .gk-view .share { margin: var(--space-6) 0 0; }
 /* a fine partita l'invito è già nella schermata dei risultati */
 .game-stage:has(> :is([data-view="result"], [data-view="win"], [data-view="final"]):not([hidden])) + .share { display: none; }
+
+/* ---------- Quiz a 4 opzioni (Quiz di Cultura Generale) ---------- */
+.qz-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); width: 100%; max-width: 860px; }
+.qz-option {
+  display: flex; align-items: center; gap: 12px; padding: var(--space-4); min-height: 72px; text-align: left;
+  border-radius: var(--radius-lg); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, .9rem + .5vw, 1.25rem);
+  background: var(--surface); border: 2px solid var(--border-strong); color: var(--text); transition: transform .2s var(--ease), border-color .2s, background .2s, opacity .2s;
+}
+.qz-option b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: var(--opt, var(--card)); color: var(--on-accent); }
+.qz-option:nth-child(2) { --opt: var(--cyan); }
+.qz-option:nth-child(3) { --opt: var(--yellow); }
+.qz-option:nth-child(4) { --opt: var(--green); }
+.qz-option:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--opt, var(--card)); }
+.qz-option:disabled { cursor: default; }
+.qz-option.is-right { border-color: var(--green); background: rgba(0, 230, 118, .14); }
+.qz-option.is-right b { background: var(--green); }
+.qz-option.is-picked:not(.is-right) { border-color: var(--danger); background: rgba(255, 77, 109, .12); }
+.qz-option.is-dim { opacity: .45; }
+.qz-who { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; }
+.qz-who .gk-chip { cursor: pointer; }
+.qz-who .gk-chip.is-on { background: color-mix(in srgb, var(--team-color) 30%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--team-color) 45%, transparent); }
+@media (max-width: 560px) { .qz-options { grid-template-columns: 1fr; } .qz-option { min-height: 56px; } }
+@media (max-width: 560px) {
+  .qz-cats { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; padding-bottom: 6px; scrollbar-width: thin; }
+  .qz-cats .chip { flex-shrink: 0; }
+}
