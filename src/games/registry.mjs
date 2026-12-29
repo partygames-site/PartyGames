@@ -510,6 +510,32 @@ export const GAMES = [
         keywords: "general knowledge quiz, trivia questions, quiz night questions, team quiz game, multiple choice quiz, family quiz, trivia game online"
       }
     }
+  },
+  {
+    id: "indovinelli",
+    status: "live",
+    teams: true,
+    icon: "🤔",
+    color: "#22c7d8",
+    categories: ["quiz", "teams"],
+    players: "2+",
+    minutes: 20,
+    i18n: {
+      it: {
+        slug: "indovinelli-e-rompicapi",
+        title: "Indovinelli e Rompicapi",
+        tagline: "Dal facile al geniale",
+        desc: "Oltre 130 indovinelli con soluzione: classici veloci per tutti e rompicapi di logica per menti allenate, con indizi, timer e spiegazione passo passo.",
+        keywords: "indovinelli con soluzione, indovinelli difficili, rompicapi di logica, indovinelli per adulti, indovinelli per bambini, giochi di logica, enigmi"
+      },
+      en: {
+        slug: "riddles-and-logic-puzzles",
+        title: "Riddles and Logic Puzzles",
+        tagline: "From easy to genius",
+        desc: "Over 90 riddles with answers: quick classics for everyone and logic puzzles for sharp minds, with hints, a timer and step-by-step explanations.",
+        keywords: "riddles with answers, hard riddles, logic puzzles, brain teasers, riddles for adults, riddles for kids, lateral thinking puzzles"
+      }
+    }
   }
 ];
 

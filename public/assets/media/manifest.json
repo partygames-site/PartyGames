@@ -150,5 +150,13 @@
   "quiz-it": {
     "w": 800,
     "h": 730
+  },
+  "indovinelli-en": {
+    "w": 800,
+    "h": 692
+  },
+  "indovinelli-it": {
+    "w": 800,
+    "h": 692
   }
 }

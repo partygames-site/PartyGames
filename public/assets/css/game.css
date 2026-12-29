@@ -622,3 +622,13 @@ select.gk-input { appearance: auto; }
   .qz-cats { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; padding-bottom: 6px; scrollbar-width: thin; }
   .qz-cats .chip { flex-shrink: 0; }
 }
+
+/* ---------- Indovinelli e rompicapi ---------- */
+.lg-question { white-space: pre-line; }
+.lg-question.is-long { font-size: clamp(1rem, .9rem + .6vw, 1.3rem); font-weight: 600; line-height: 1.5; text-align: left; font-family: var(--font-body, inherit); }
+.lg-hints { width: 100%; max-width: 860px; margin: 0; padding: var(--space-3) var(--space-4) var(--space-3) 2.4em; border-radius: var(--radius-lg);
+  background: rgba(255, 194, 71, .08); border: 1px solid rgba(255, 194, 71, .4); display: grid; gap: 6px; text-align: left; }
+.lg-hints li { animation: gk-enter .35s var(--ease); }
+.lg-hints li::marker { content: "💡 "; }
+.lg-why { white-space: pre-line; text-align: left; line-height: 1.55; }
+.gk-solution__word.lg-long { font-size: clamp(1.05rem, .95rem + .6vw, 1.4rem); line-height: 1.4; }
