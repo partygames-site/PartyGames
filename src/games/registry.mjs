@@ -536,6 +536,32 @@ export const GAMES = [
         keywords: "riddles with answers, hard riddles, logic puzzles, brain teasers, riddles for adults, riddles for kids, lateral thinking puzzles"
       }
     }
+  },
+  {
+    id: "mappa",
+    status: "live",
+    teams: true,
+    icon: "🗺️",
+    color: "#3fb6ff",
+    categories: ["quiz", "teams"],
+    players: "1+",
+    minutes: 20,
+    i18n: {
+      it: {
+        slug: "trova-sulla-mappa",
+        title: "Trova sulla Mappa",
+        tagline: "Metti la puntina nel posto giusto",
+        desc: "Gioco di geografia sulla mappa muta: regioni italiane, città, Stati, capitali e monumenti. Ogni squadra mette la sua puntina e vince chi ci va più vicino.",
+        keywords: "gioco di geografia, mappa muta, trova sulla mappa, quiz geografia, regioni italiane gioco, capitali europee quiz, geografia online"
+      },
+      en: {
+        slug: "find-it-on-the-map",
+        title: "Find It on the Map",
+        tagline: "Drop your pin in the right place",
+        desc: "A geography game on a blank map: countries, capitals, world cities, US states and famous landmarks. Each team drops a pin and the closest one wins.",
+        keywords: "geography game, map quiz, blank map game, find the country game, capitals quiz, us states map game, geography quiz online"
+      }
+    }
   }
 ];
 

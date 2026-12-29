@@ -30,7 +30,8 @@ const VIEW_W = 1100, VIEW_H = 1300, OUT_W = 800;
 /* Sequenze: pre = prima della registrazione, rec = registrate,
    poster = punto della clip (0-1) usato come screenshot (predefinito 0.6).
    Passi: ["wait", ms] · ["click", selettore, ms] · ["nth", selettore, indice, ms]
-          ["submit", selettore form, valore, ms] (scrive nel primo campo e invia) */
+          ["submit", selettore form, valore, ms] (scrive nel primo campo e invia)
+          ["tap", selettore, fx, fy, ms] (tocco col puntatore nel punto fx, fy dell'elemento, 0-1) */
 const SCRIPTS = {
   "most-likely": { poster: 0.15, rec: [["wait", 1200], ["click", "[data-vote]", 2600], ["click", "[data-next]", 1600]] },
   "dilemmi": { rec: [["wait", 900], ["click", '[data-option="a"]', 280], ["click", '[data-option="a"]', 280], ["click", '[data-option="a"]', 280],
@@ -50,6 +51,8 @@ const SCRIPTS = {
   "duello-lampo": { rec: [["wait", 900], ["click", "[data-timer]", 2200], ["click", "[data-reveal]", 2400]] },
   "la-stecca": { pre: [["nth", ".st-cat", 0, 900]], rec: [["wait", 2200], ["click", "[data-reveal]", 2800]] },
   "intruso": { rec: [["wait", 1100], ["nth", ".in-flip", 0, 1200], ["nth", ".in-flip", 3, 1200], ["nth", ".in-flip", 6, 1500]] },
+  "mappa": { poster: 0.8, rec: [["wait", 900], ["tap", "[data-map] svg", 0.42, 0.38, 700], ["click", "[data-confirm]", 1400],
+    ["tap", "[data-map] svg", 0.6, 0.55, 700], ["click", "[data-confirm]", 2600]] },
   "indovinelli": { poster: 0.6, rec: [["wait", 1400], ["click", "[data-hint]", 1600], ["click", "[data-reveal]", 2200], ["nth", ".qz-who .gk-chip", 0, 1400]] },
   "quiz": { poster: 0.55, rec: [["wait", 900], ["click", "[data-timer]", 2400], ["nth", ".qz-option", 1, 2200], ["nth", ".qz-who .gk-chip", 0, 1600]] },
   "domande": { poster: 0.35, rec: [["wait", 2200], ["click", "[data-next]", 2200], ["click", "[data-next]", 1800]] },
@@ -82,6 +85,12 @@ const runSteps = (steps) => `(async () => {
     if (kind === "wait") await sleep(s[1]);
     else if (kind === "click") { const el = [...document.querySelectorAll(s[1])].find(vis); if (el) el.click(); await sleep(s[2]); }
     else if (kind === "nth") { const el = [...document.querySelectorAll(s[1])].filter(vis)[s[2]]; if (el) el.click(); await sleep(s[3]); }
+    else if (kind === "tap") {
+      const el = [...document.querySelectorAll(s[1])].find(vis);
+      if (el) { const r = el.getBoundingClientRect(), o = { bubbles: true, pointerId: 7, clientX: r.left + r.width * s[2], clientY: r.top + r.height * s[3] };
+        el.dispatchEvent(new PointerEvent("pointerdown", o)); el.dispatchEvent(new PointerEvent("pointerup", o)); }
+      await sleep(s[4]);
+    }
     else if (kind === "submit") {
       const form = [...document.querySelectorAll("#game-stage " + s[1])].find(vis);
       const input = form && form.querySelector("input");

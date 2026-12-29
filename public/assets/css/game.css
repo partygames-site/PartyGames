@@ -632,3 +632,23 @@ select.gk-input { appearance: auto; }
 .lg-hints li::marker { content: "💡 "; }
 .lg-why { white-space: pre-line; text-align: left; line-height: 1.55; }
 .gk-solution__word.lg-long { font-size: clamp(1.05rem, .95rem + .6vw, 1.4rem); line-height: 1.4; }
+
+/* ---------- Trova sulla Mappa ---------- */
+.mp-target { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mp-target .gk-eyebrow { margin: 0; }
+.mp-target__name { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.8rem); line-height: 1.1; text-align: center; }
+.mp-turn { min-height: 1.4em; font-size: var(--fs-md); color: var(--text); }
+.mp-map { position: relative; width: 100%; max-width: 980px; aspect-ratio: 4 / 3; max-height: 70vh; border-radius: var(--radius-lg); overflow: hidden;
+  background: #0d2a44; border: 2px solid var(--border-strong); touch-action: none; user-select: none; -webkit-user-select: none; }
+.mp-map svg { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.mp-land path { fill: #e9e2cf; stroke: #6b7a8c; stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.mp-land path.is-target { fill: #2fe08a; }
+.mp-marks text { font: 700 13px/1 var(--font-body, system-ui); fill: #fff; paint-order: stroke; stroke: #0a0e1a; stroke-width: 3px; }
+.mp-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.mp-zoom button { width: 40px; height: 40px; border-radius: 10px; font-size: 1.4rem; font-weight: 800; background: rgba(10, 14, 26, .75); color: #fff; border: 1px solid var(--border-strong); }
+.mp-credits { font-size: .72rem; color: var(--text-faint); margin: -6px 0 0; text-align: center; }
+.mp-results { width: 100%; max-width: 640px; margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.mp-results li { display: flex; justify-content: space-between; gap: var(--space-3); padding: 10px 14px; border-radius: var(--radius); background: rgba(10, 14, 26, .5);
+  border: 2px solid color-mix(in srgb, var(--team-color) 55%, transparent); font-weight: 700; }
+.mp-results li.is-best { border-color: var(--team-color); box-shadow: 0 0 18px color-mix(in srgb, var(--team-color) 40%, transparent); }
+@media (max-width: 560px) { .mp-map { aspect-ratio: 1 / 1; } }

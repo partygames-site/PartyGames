@@ -1,0 +1,44 @@
+<div class="gk-view" data-view="play">
+  <div class="gk-topbar">
+    <div class="gk-segment qz-cats" role="group" aria-label="{{ui.seriesLabel}}" data-series></div>
+    <span class="gk-pill" data-counter></span>
+  </div>
+
+  <div class="mp-target">
+    <span class="gk-eyebrow" data-target-eyebrow>{{ui.find}}</span>
+    <strong class="mp-target__name" data-target aria-live="polite"></strong>
+  </div>
+  <p class="gk-timer__text mp-turn" data-turn aria-live="polite"></p>
+
+  <div class="mp-map" data-map>
+    <svg role="img" aria-label="{{ui.mapLabel}}"><g class="mp-land"></g><g class="mp-marks"></g></svg>
+    <div class="mp-zoom">
+      <button type="button" data-zoom="0.6" aria-label="{{ui.zoomIn}}">+</button>
+      <button type="button" data-zoom="1.7" aria-label="{{ui.zoomOut}}">−</button>
+    </div>
+  </div>
+  <p class="mp-credits">{{ui.credits}}</p>
+
+  <ol class="mp-results" data-results hidden></ol>
+
+  <div class="gk-scoreboard" data-scoreboard></div>
+
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-confirm disabled>📍 {{ui.confirm}}</button>
+    <button type="button" class="btn btn--ghost btn--lg" data-reveal>👁 {{ui.reveal}}</button>
+    <button type="button" class="btn btn--accent btn--lg" data-next hidden>{{ui.next}} ▶</button>
+  </div>
+  <button type="button" class="link-button" data-end>{{ui.end}}</button>
+</div>
+
+<div class="gk-view" data-view="result" hidden>
+  <div class="gk-result">
+    <span class="gk-result__trophy" aria-hidden="true">🗺️</span>
+    <h2 class="gk-result__title">{{ui.resultTitle}}</h2>
+    <p class="gk-result__line" data-result-line></p>
+  </div>
+  <ol class="gk-ranking" data-ranking></ol>
+  <div class="gk-actions">
+    <button type="button" class="btn btn--accent btn--lg" data-restart>{{ui.restart}} ▶</button>
+  </div>
+</div>
