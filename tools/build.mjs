@@ -156,29 +156,45 @@ async function loadGuide(guide, code, t, lists) {
    così pagina e gioco restano sempre uguali. Nelle guide si scrivono
    {{list.dilemmi}}, {{list.most_likely}}, {{list.domande}} e, per il
    totale, {{list.count.dilemmi}} ecc. */
+/* Elenchi generati dai dati dei giochi, per le guide (segnaposto {{list.<chiave>}}).
+   packs(data, code) → [{ id, icon, label, items: [{ q, a?, w? }] }]: con "a" la risposta
+   resta nascosta in un <details>, così chi legge può provare prima a rispondere. */
+const simple = (get) => (d) => d.packs.map((p) => ({ ...p, items: get(p).map((q) => ({ q })) }));
 const LISTS = {
-  dilemmi: { items: (p) => p.items.map((i) => i.q), unit: { it: "dilemmi", en: "dilemmas" } },
-  most_likely: { file: "most-likely", items: (p) => p.questions, unit: { it: "domande", en: "questions" } },
-  domande: { items: (p) => p.items, unit: { it: "domande", en: "questions" } }
+  dilemmi: { packs: simple((p) => p.items.map((i) => i.q)), unit: { it: "dilemmi", en: "dilemmas" } },
+  most_likely: { file: "most-likely", packs: simple((p) => p.questions), unit: { it: "domande", en: "questions" } },
+  domande: { packs: simple((p) => p.items), unit: { it: "domande", en: "questions" } },
+  indovinelli: {
+    unit: { it: "indovinelli", en: "riddles" },
+    packs: (d, code) => [
+      { id: "facili", icon: "🟢", label: code === "it" ? "Indovinelli classici" : "Classic riddles", items: d.puzzles.filter((p) => p.lv === "easy").map((p) => ({ q: p.q, a: p.a, w: p.w })) },
+      { id: "logica", icon: "🧠", label: code === "it" ? "Rompicapi di logica" : "Logic puzzles", items: d.puzzles.filter((p) => p.lv === "hard").map((p) => ({ t: `${p.t}`, q: p.q, a: p.a, w: p.w })) }
+    ]
+  },
+  quiz: {
+    unit: { it: "domande", en: "questions" },
+    packs: (d) => d.categories.map((c) => ({ ...c, items: d.questions.filter((q) => q.c === c.id).slice(0, 40).map((q) => ({ q: q.q, a: q.o[0], w: q.f })) }))
+  }
 };
+const ANSWER = { it: "Soluzione", en: "Answer" };
+const br = (s) => esc(s).replace(/\n/g, "<br>");
 
 async function questionLists(code) {
   const out = { count: {} };
   for (const [key, cfg] of Object.entries(LISTS)) {
     const dataPath = path.join(PUBLIC, "assets", "data", `${cfg.file || key}.${code}.mjs`);
-    const { packs } = (await import(pathToFileURL(dataPath).href)).default;
+    const packs = cfg.packs((await import(pathToFileURL(dataPath).href)).default, code);
     const anchor = (p) => `${key.replace(/_/g, "-")}-${p.id}`;
     const nav = `<nav class="qlist-nav" aria-label="${code === "it" ? "Categorie" : "Categories"}">${packs.map((p) =>
       `<a href="#${anchor(p)}"><span aria-hidden="true">${p.icon}</span> ${esc(p.label)}</a>`).join("")}</nav>`;
-    const sections = packs.map((p) => {
-      const items = cfg.items(p);
-      return `<h2 id="${anchor(p)}"><span aria-hidden="true">${p.icon}</span> ${esc(p.label)}: ${items.length} ${cfg.unit[code]}</h2>
+    const li = (i) => !i.a ? `  <li>${esc(i.q)}</li>` :
+      `  <li>${i.t ? `<strong>${esc(i.t)}.</strong> ` : ""}${br(i.q)}<details class="qlist-ans"><summary>${ANSWER[code]}</summary><p><strong>${esc(i.a)}</strong></p>${i.w ? `<p>${br(i.w)}</p>` : ""}</details></li>`;
+    const sections = packs.map((p) => `<h2 id="${anchor(p)}"><span aria-hidden="true">${p.icon}</span> ${esc(p.label)}: ${p.items.length} ${cfg.unit[code]}</h2>
 <ol class="qlist">
-${items.map((q) => `  <li>${esc(q)}</li>`).join("\n")}
-</ol>`;
-    });
+${p.items.map(li).join("\n")}
+</ol>`);
     out[key] = `${nav}\n${sections.join("\n")}`;
-    out.count[key] = String(packs.reduce((n, p) => n + cfg.items(p).length, 0));
+    out.count[key] = String(packs.reduce((n, p) => n + p.items.length, 0));
   }
   return out;
 }

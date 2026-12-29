@@ -259,6 +259,182 @@ export const GUIDES = [
         keywords: "domande per conoscersi, domande per conoscere una persona, domande rompighiaccio, domande di coppia, domande profonde"
       }
     }
+  },
+  {
+    id: "riddles-list",
+    icon: "🤔",
+    color: "#22c7d8",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["indovinelli", "quiz", "parola-nascosta"],
+    i18n: {
+      en: {
+        slug: "riddles-with-answers",
+        title: "Riddles with Answers: Easy Classics and Hard Logic Puzzles",
+        desc: "Over 90 riddles with answers: classic riddles for kids and adults plus hard logic puzzles with step-by-step explanations. Answers hidden until you click, or play them on a TV.",
+        keywords: "riddles with answers, hard riddles, logic puzzles with answers, riddles for kids, brain teasers with answers"
+      },
+      it: {
+        slug: "indovinelli-con-soluzione",
+        title: "Indovinelli con soluzione: classici facili e rompicapi di logica difficili",
+        desc: "Oltre 130 indovinelli con soluzione: indovinelli classici per bambini e adulti e rompicapi di logica difficili con spiegazione passo passo. Soluzioni nascoste, o da giocare in TV.",
+        keywords: "indovinelli con soluzione, indovinelli difficili, indovinelli per bambini, rompicapi di logica, indovinelli divertenti"
+      }
+    }
+  },
+  {
+    id: "quiz-questions",
+    icon: "🧠",
+    color: "#7c5cff",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["quiz", "indovinelli", "mappa"],
+    i18n: {
+      en: {
+        slug: "general-knowledge-quiz-questions-and-answers",
+        title: "General Knowledge Quiz Questions and Answers",
+        desc: "Nearly 200 general knowledge quiz questions with answers and fun facts, in nine categories from geography to film. Read them at a quiz night or play them on a TV.",
+        keywords: "general knowledge questions and answers, quiz questions and answers, trivia questions with answers, family quiz questions, quiz night questions"
+      },
+      it: {
+        slug: "domande-cultura-generale-con-risposte",
+        title: "Domande di cultura generale con risposte: 400 domande per un quiz",
+        desc: "400 domande di cultura generale con risposte e curiosità, in dieci categorie dalla geografia allo sport, compresa l'Italia. Da leggere a voce o da giocare in TV a squadre.",
+        keywords: "domande di cultura generale, domande cultura generale con risposte, domande quiz con risposte, quiz cultura generale, domande per quiz"
+      }
+    }
+  },
+  {
+    id: "classroom",
+    icon: "🏫",
+    color: "#2fe08a",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["mappa", "quiz", "indovinelli", "nomi-cose-citta", "parola-nascosta", "ordina"],
+    i18n: {
+      en: {
+        slug: "classroom-games",
+        title: "Classroom Games for the Interactive Whiteboard: Free Team Activities",
+        desc: "Free team games for the classroom to play on an interactive whiteboard or projector: geography, general knowledge quizzes, logic puzzles and vocabulary. No sign-up, no student data.",
+        keywords: "classroom games, whiteboard games, team games for students, geography games for class, quiz games for students"
+      },
+      it: {
+        slug: "giochi-da-fare-in-classe",
+        title: "Giochi da fare in classe con la LIM: attività a squadre gratuite",
+        desc: "Giochi a squadre gratuiti da fare in classe con la LIM o il proiettore: geografia, quiz di cultura generale, rompicapi di logica e lessico. Senza registrazione e senza dati degli studenti.",
+        keywords: "giochi da fare in classe, giochi con la lim, giochi a squadre scuola, giochi di geografia per la scuola, quiz per studenti"
+      }
+    }
+  },
+  {
+    id: "dinner-party",
+    icon: "🍽️",
+    color: "#ffc247",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["most-likely", "dilemmi", "domande", "intruso", "top10", "quiz"],
+    i18n: {
+      en: {
+        slug: "dinner-party-games",
+        title: "Dinner Party Games: What to Play at the Table with Friends",
+        desc: "The best dinner party games to play at the table with no cards or boards: conversation games, bluffing and a TV quiz for the sofa, with a running order for the evening.",
+        keywords: "dinner party games, games to play at the table, after dinner games, conversation games for adults, games for a dinner with friends"
+      },
+      it: {
+        slug: "giochi-da-fare-a-cena-con-amici",
+        title: "Giochi da fare a cena con amici: cosa giocare a tavola",
+        desc: "I migliori giochi da fare a cena con amici, seduti a tavola e senza carte: giochi di conversazione, bluff e un quiz in TV per il dopocena, con una scaletta per la serata.",
+        keywords: "giochi da fare a cena, giochi da tavola con amici, giochi dopocena, giochi di conversazione, giochi per cena con amici"
+      }
+    }
+  },
+  {
+    id: "sleepover",
+    icon: "🌙",
+    color: "#b06aff",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["chi-sono", "canzoni-emoji", "most-likely", "dilemmi", "domande", "indovinelli"],
+    i18n: {
+      en: {
+        slug: "sleepover-games",
+        title: "Sleepover Games: A Running Order for the Whole Night",
+        desc: "Fun sleepover games for kids and teens, from the icebreaker to the riddles by torchlight: free games on a phone or TV, ideas by age and golden rules for a happy night.",
+        keywords: "sleepover games, sleepover party ideas, games for a sleepover, slumber party games, sleepover games for teens"
+      },
+      it: {
+        slug: "giochi-pigiama-party",
+        title: "Giochi per pigiama party: la scaletta per tutta la notte",
+        desc: "Giochi per pigiama party per bambini e ragazzi, dal rompighiaccio agli indovinelli con la torcia: giochi gratuiti da telefono o TV, idee per età e regole d'oro per una notte serena.",
+        keywords: "giochi pigiama party, pigiama party idee, giochi per pigiama party ragazze, giochi da fare a un pigiama party, pigiama party bambini"
+      }
+    }
+  },
+  {
+    id: "video-call",
+    icon: "💻",
+    color: "#4d8bff",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["quiz", "top10", "parola-nascosta", "indovinelli", "mappa", "dilemmi"],
+    i18n: {
+      en: {
+        slug: "games-to-play-on-video-call",
+        title: "Games to Play on a Video Call: Free Online Game Night",
+        desc: "How to run a game night on a video call with screen sharing: the best free games to play remotely, a one-hour running order and fixes for common problems.",
+        keywords: "games to play on video call, online games with friends, virtual game night, zoom games, remote team games"
+      },
+      it: {
+        slug: "giochi-da-fare-in-videochiamata",
+        title: "Giochi da fare in videochiamata: la serata giochi online",
+        desc: "Come organizzare una serata giochi in videochiamata con la condivisione dello schermo: i migliori giochi gratuiti a distanza, una scaletta da un'ora e le soluzioni ai problemi più comuni.",
+        keywords: "giochi da fare in videochiamata, giochi online con amici, giochi a distanza, giochi su zoom, serata giochi online"
+      }
+    }
+  },
+  {
+    id: "teen-party",
+    icon: "🎧",
+    color: "#ff2d55",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["chi-sono", "intruso", "most-likely", "fire-down", "canzoni-emoji", "skill-test"],
+    i18n: {
+      en: {
+        slug: "party-games-for-teens",
+        title: "Party Games for Teens That Actually Work",
+        desc: "Party games for teenagers that beat the phones: fast, competitive games on the TV, an evening plan and mistakes to avoid. Free, no apps, nothing crude.",
+        keywords: "party games for teens, games for teenagers, teen party ideas, games for 13 year olds, group games for teens"
+      },
+      it: {
+        slug: "giochi-per-ragazzi-adolescenti",
+        title: "Giochi per feste di ragazzi e adolescenti che funzionano davvero",
+        desc: "Giochi per feste di ragazzi dai 12 ai 17 anni che battono i telefoni: giochi veloci e competitivi in TV, scaletta della serata ed errori da evitare. Gratis, senza app, senza volgarità.",
+        keywords: "giochi per ragazzi, giochi per adolescenti, giochi per feste di ragazzi, giochi di gruppo per ragazzi, festa 13 anni giochi"
+      }
+    }
+  },
+  {
+    id: "wedding",
+    icon: "💍",
+    color: "#ff7ac6",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    games: ["coppie", "most-likely", "quiz", "domande", "dilemmi"],
+    i18n: {
+      en: {
+        slug: "wedding-games",
+        title: "Wedding Games for the Reception, Engagement Party and Hen Do",
+        desc: "Fun wedding games for the reception, engagement party and hen or stag do: the couple's challenge, table quiz and conversation cards, with tips on timing and what to avoid.",
+        keywords: "wedding games, wedding reception games, games about the bride and groom, engagement party games, hen party games"
+      },
+      it: {
+        slug: "giochi-per-matrimonio",
+        title: "Giochi per matrimonio: idee per ricevimento, fidanzamento e addio al nubilato",
+        desc: "Giochi per matrimonio divertenti per il ricevimento, la festa di fidanzamento e l'addio al nubilato: la sfida degli sposi, il quiz dei tavoli e le domande per i tavoli misti.",
+        keywords: "giochi per matrimonio, giochi matrimonio ricevimento, giochi sugli sposi, giochi addio al nubilato, giochi festa di fidanzamento"
+      }
+    }
   }
 ];
 
